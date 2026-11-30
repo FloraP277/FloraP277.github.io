@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Flora Phiri — AI Engineer focused on AI automation, generative AI, cloud, and operational systems.">
+  <title>Flora Phiri — AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c1020;
+      --bg-soft: #14192b;
+      --ink: #f7f4f8;
+      --muted: #b7b1c6;
+      --rose: #f2a7c0;
+      --rose-deep: #e07a9d;
+      --lavender: #cbb6ff;
+      --line: rgba(247, 244, 248, 0.1);
+      --shadow: 0 24px 60px rgba(4, 6, 16, 0.45);
+      --nav-h: 72px;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 85% -10%, rgba(203, 182, 255, 0.18), transparent 60%),
+        radial-gradient(700px 480px at -10% 20%, rgba(242, 167, 192, 0.16), transparent 55%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(16px);
+      background: rgba(12, 16, 32, 0.72);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .brand span { color: var(--rose); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 8px 0;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.3s ease;
+    }
+    /* Gradient underline that grows in under the current section's link. */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--rose), var(--lavender));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px; border-radius: 4px; }
+
+    /* Anchor jumps land below the sticky bar instead of under it. */
+    section[id] { scroll-margin-top: var(--nav-h); }
+
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: border-color 0.2s ease;
+    }
+    .menu-btn:hover { border-color: var(--lavender); }
+    .menu-btn span,
+    .menu-btn span::before,
+    .menu-btn span::after {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      margin: 0 auto;
+      background: var(--ink);
+      position: relative;
+      content: "";
+      transition: transform 0.3s ease, background 0.2s ease;
+    }
+    .menu-btn span::before { position: absolute; top: -6px; }
+    .menu-btn span::after { position: absolute; top: 6px; }
+    /* Hamburger morphs into an X while the menu is open. */
+    .menu-btn[aria-expanded="true"] span { background: transparent; }
+    .menu-btn[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+    .hero {
+      min-height: calc(100vh - var(--nav-h));
+      display: grid;
+      align-items: end;
+      padding: 48px 0 72px;
+      position: relative;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin: 0 0 18px;
+    }
+    h1 {
+      font-weight: 500;
+      font-size: clamp(3.4rem, 9vw, 7.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+    .tagline {
+      margin: 28px 0 0;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: clamp(0.92rem, 2vw, 1.05rem);
+      color: var(--rose);
+      letter-spacing: 0.02em;
+      min-height: 1.65em; /* no layout jump while text is typed/erased */
+    }
+    .tagline .prompt { color: var(--lavender); margin-right: 0.5em; }
+    .caret {
+      display: inline-block;
+      width: 0.55em;
+      height: 1.1em;
+      margin-left: 3px;
+      vertical-align: -0.18em;
+      background: var(--lavender);
+      border-radius: 1px;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Soft rose/lavender glow drifting behind the name. Sits under the text
+       (z-index -1) at low opacity, so the name stays crisp and readable. */
+    .hero { overflow: clip; }
+    .name-glow { position: relative; isolation: isolate; display: inline-block; }
+    .name-glow::before {
+      content: "";
+      position: absolute;
+      inset: -35% -15%;
+      z-index: -1;
+      background:
+        radial-gradient(closest-side at 30% 55%, rgba(242, 167, 192, 0.55), transparent),
+        radial-gradient(closest-side at 72% 45%, rgba(203, 182, 255, 0.5), transparent);
+      filter: blur(48px);
+      opacity: 0.65;
+      animation: glow-drift 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes glow-drift {
+      0%   { transform: translate(-4%, 2%) scale(1);    opacity: 0.5; }
+      50%  { transform: translate(3%, -3%) scale(1.08); opacity: 0.75; }
+      100% { transform: translate(5%, 3%) scale(0.96);  opacity: 0.55; }
+    }
+    .lede {
+      max-width: 38rem;
+      color: var(--muted);
+      font-weight: 300;
+      font-size: 1.12rem;
+      margin: 22px 0 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: #1a1020;
+      border-color: transparent;
+      font-weight: 500;
+    }
+    .btn-ghost:hover { border-color: var(--lavender); }
+
+    section { padding: 88px 0; }
+    .section-head { margin-bottom: 40px; max-width: 40rem; }
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .portrait-frame {
+      position: relative;
+      border-radius: 28px;
+      padding: 10px;
+      background: linear-gradient(160deg, rgba(242, 167, 192, 0.85), rgba(203, 182, 255, 0.55) 55%, rgba(255, 255, 255, 0.08));
+      box-shadow: 0 0 0 1px rgba(242, 167, 192, 0.25), 0 30px 80px rgba(203, 182, 255, 0.12);
+    }
+    .portrait-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 20px;
+      background: #1c2236;
+    }
+    .about-copy p { color: var(--muted); font-size: 1.05rem; margin: 0 0 16px; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-copy strong { color: var(--ink); font-weight: 500; }
+    .about-actions { margin-top: 28px; }
+
+    .story-copy {
+      max-width: 46rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0 0 48px;
+    }
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      position: relative;
+    }
+    /* Connecting line running through the step markers. */
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 17px;
+      left: 18px;
+      right: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--rose), var(--lavender));
+      opacity: 0.6;
+    }
+    .timeline li { position: relative; padding-right: 8px; }
+    .tl-step {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--rose);
+      color: var(--rose);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      position: relative;
+    }
+    .timeline li:last-child .tl-step {
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      border-color: transparent;
+      color: #1a1020;
+    }
+    .timeline h3 {
+      margin: 18px 0 8px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .timeline p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 24px 28px;
+      box-shadow: var(--shadow);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    /* Hover: lift + rose/lavender glow. Uses `translate` (not `transform`) so it
+       doesn't fight the scroll-in fade, and repeats the scroll-in transitions so
+       neither effect cancels the other. */
+    .card,
+    .js .card.scroll-in {
+      transition: opacity 0.7s ease, transform 0.7s ease,
+                  translate 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(320px 180px at 50% 0%, rgba(242, 167, 192, 0.14), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .card:hover,
+    .card:focus-within {
+      translate: 0 -6px;
+      border-color: rgba(203, 182, 255, 0.5);
+      box-shadow:
+        0 0 0 1px rgba(242, 167, 192, 0.15),
+        0 18px 50px rgba(203, 182, 255, 0.16),
+        0 0 36px rgba(242, 167, 192, 0.12),
+        var(--shadow);
+    }
+    .card:hover::before,
+    .card:focus-within::before { opacity: 1; }
+
+    /* Back-to-top button: fades in once you've scrolled past the hero. */
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 15;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #1a1020;
+      box-shadow: 0 10px 30px rgba(242, 167, 192, 0.3), 0 4px 14px rgba(4, 6, 16, 0.5);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0s, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .to-top:hover {
+      background: var(--rose-deep);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(242, 167, 192, 0.45), 0 4px 14px rgba(4, 6, 16, 0.5);
+    }
+    .to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .js .to-top:not(.show) {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+    }
+    @media (max-width: 860px) {
+      .to-top { right: 16px; bottom: 16px; }
+    }
+    .card-index {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      color: var(--rose);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+    }
+    .card h3 {
+      margin: 18px 0 10px;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .card p { margin: 0; color: var(--muted); flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--lavender);
+      border: 1px solid rgba(203, 182, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 10px;
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+    .cert-list, .skill-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .cert {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cert:first-of-type { padding-top: 8px; }
+    .cert:last-child { border-bottom: 0; padding-bottom: 0; }
+    .cert-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(242, 167, 192, 0.22), rgba(203, 182, 255, 0.22));
+      color: var(--rose);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+    }
+    .cert h3 { margin: 0 0 2px; font-size: 1.05rem; font-weight: 500; }
+    .cert p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .skill-panel h3 { margin: 0 0 16px; font-weight: 500; font-size: 1.05rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      background: var(--bg-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .contact-card {
+      border-radius: var(--radius);
+      padding: 32px;
+      min-height: 190px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(400px 160px at 100% 0%, rgba(242, 167, 192, 0.18), transparent 60%),
+        rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .contact-card:hover { border-color: rgba(242, 167, 192, 0.5); }
+    .contact-card span {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+    .contact-card strong {
+      display: block;
+      margin-top: 18px;
+      font-size: 1.7rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .contact-card em {
+      font-style: normal;
+      color: var(--rose);
+    }
+
+    .site-footer {
+      position: relative;
+      padding: 36px 0 44px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    /* Thin rose-to-lavender rule along the top edge. */
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242, 167, 192, 0.5), rgba(203, 182, 255, 0.5), transparent);
+    }
+    .footer-name { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+    .footer-name .brand { color: var(--ink); font-size: 1.05rem; }
+    .footer-copy {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .footer-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-links a:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); }
+    .footer-links a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+
+    /* Elements are visible by default; the animation only supplies the
+       starting state, so if it never runs the text still shows. */
+    .reveal {
+      animation: rise 0.8s ease both;
+    }
+    .reveal.d2 { animation-delay: 0.12s; }
+    .reveal.d3 { animation-delay: 0.22s; }
+    /* Only hide scroll-in content once JS has confirmed it can reveal it. */
+    .js .scroll-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .js .scroll-in.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 860px) {
+      /* Collapsed hamburger menu (only with JS, which is what opens it). */
+      .js .menu-btn { display: grid; place-items: center; }
+      .js .nav-links {
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 20px 20px;
+        background: rgba(12, 16, 32, 0.97);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 18px 40px rgba(4, 6, 16, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+      }
+      .js .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      /* Full-width rows with comfortable tap targets; active row gets a soft pill. */
+      .js .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 14px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        transition: color 0.3s ease, background 0.3s ease;
+      }
+      .js .nav-links a::after {
+        top: 14px; bottom: 14px; left: 0; right: auto;
+        width: 2px; height: auto;
+        background: linear-gradient(180deg, var(--rose), var(--lavender));
+        transform: scaleY(0);
+        transform-origin: center;
+      }
+      .js .nav-links a.active { background: rgba(203, 182, 255, 0.08); }
+      .js .nav-links a.active::after { transform: scaleY(1); }
+
+      /* Without JS: no hamburger, links simply wrap onto a second row. */
+      html:not(.js) .nav { height: auto; padding: 12px 0; }
+      html:not(.js) .nav-inner { flex-wrap: wrap; }
+      html:not(.js) .nav-links { flex-wrap: wrap; gap: 6px 18px; }
+      .about-grid,
+      .cards,
+      .skills-layout,
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero { align-items: center; min-height: auto; padding-top: 64px; }
+      section { padding: 68px 0; }
+      .portrait-frame { max-width: 420px; }
+      .timeline { grid-template-columns: 1fr; gap: 28px; padding-left: 52px; }
+      .timeline::before {
+        top: 18px; bottom: 18px; left: 17px; right: auto;
+        width: 1px; height: auto;
+        background: linear-gradient(180deg, var(--rose), var(--lavender));
+      }
+      .tl-step { position: absolute; left: -52px; top: -6px; }
+      .timeline h3 { margin-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card:hover, .card:focus-within, .to-top:hover { translate: none; transform: none; }
+      html { scroll-behavior: auto; }
+      .name-glow::before, .caret { animation: none; }
+      .reveal, .scroll-in, .js .scroll-in {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+  <script>
+    // Hide scroll-in content only when JS is running. If the reveal script
+    // hasn't started within 3s (error, blocked script), show everything.
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      if (!window.__revealReady) document.documentElement.classList.remove("js");
+    }, 3000);
+  </script>
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top">Flora <span>Phiri</span></a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#story">My Story</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow reveal">George Washington University · Information Systems</p>
+        <div class="name-glow">
+          <h1 class="reveal d2">Flora Phiri</h1>
+        </div>
+        <p class="tagline reveal d3">
+          <span class="sr-only">AI Engineer, Data Engineer, Cloud &amp; Automation</span>
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <span class="typed" id="typed" aria-hidden="true">AI Engineer</span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <p class="lede reveal d3">I build data and AI solutions for real operational problems, shaped by cloud systems and years spent connecting the machines that run a mine.</p>
+        <div class="hero-actions reveal d3">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="portrait-frame scroll-in">
+          <img src="flora-photo.jpg" alt="Portrait of Flora Phiri">
+        </div>
+        <div class="about-copy scroll-in">
+          <p class="eyebrow">About me</p>
+          <h2>Systems, data, and intelligent machines.</h2>
+          <p>I'm an information systems graduate student at George Washington University, focusing on cloud, applications and AI. Before moving to Washington, DC, I worked as a Systems Integration Specialist at Zimbabwe Platinum Mines, connecting the systems that keep a large mining operation running. I grew up in a mining town in Zimbabwe, and that shaped my interest in data, automation and intelligent machines. I hold Azure Administrator, Azure Data Fundamentals and Azure Fundamentals certifications, and I enjoy building data and AI solutions that solve real operational problems.</p>
+          <div class="about-actions">
+            <a class="btn btn-primary" href="Flora_Phiri_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="wrap">
+        <div class="section-head scroll-in">
+          <p class="eyebrow">My story</p>
+          <h2>From the mine to machine intelligence.</h2>
+        </div>
+        <p class="story-copy scroll-in">I grew up in a mining town in Zimbabwe, where I saw how much people depend on the machines and systems running underground. My father spent about 20 years operating LHD machines in the mines, and his work is a big part of why I'm drawn to automation and intelligent machines. I started out as a control room operator, reading ventilation, water and electrical plans, then moved into information systems and eventually systems integration at Zimplats.</p>
+        <ol class="timeline scroll-in">
+          <li>
+            <span class="tl-step">01</span>
+            <h3>Mining town in Zimbabwe</h3>
+            <p>Growing up around the machines and systems running underground.</p>
+          </li>
+          <li>
+            <span class="tl-step">02</span>
+            <h3>Control room operator</h3>
+            <p>Reading ventilation, water and electrical plans.</p>
+          </li>
+          <li>
+            <span class="tl-step">03</span>
+            <h3>Systems integration at Zimplats</h3>
+            <p>Connecting the systems that keep a large mining operation running.</p>
+          </li>
+          <li>
+            <span class="tl-step">04</span>
+            <h3>Graduate studies at GWU</h3>
+            <p>Information systems, focusing on cloud, applications and AI.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head scroll-in">
+          <p class="eyebrow">Projects</p>
+          <h2>Work I’m proud of.</h2>
+        </div>
+        <div class="cards">
+          <article class="card scroll-in">
+            <span class="card-index">01</span>
+            <h3>Mine systems integration</h3>
+            <p>At Zimbabwe Platinum Mines I connected the systems that keep a large operation running, linking processes and data across the plant so teams could work from one picture of the mine.</p>
+            <div class="tags">
+              <span class="tag">integration</span>
+              <span class="tag">operations</span>
+            </div>
+          </article>
+          <article class="card scroll-in">
+            <span class="card-index">02</span>
+            <h3>Azure cloud foundations</h3>
+            <p>Hands-on cloud work across administration and data fundamentals, building a reliable base for applications, analytics, and the platforms those systems depend on.</p>
+            <div class="tags">
+              <span class="tag">azure</span>
+              <span class="tag">cloud</span>
+              <span class="tag">data</span>
+            </div>
+          </article>
+          <article class="card scroll-in">
+            <span class="card-index">03</span>
+            <h3>AI for operational problems</h3>
+            <p>Graduate work in cloud, applications, and AI, aimed at automation and generative tools that take a messy operational problem and turn it into something a team can actually use.</p>
+            <div class="tags">
+              <span class="tag">automation</span>
+              <span class="tag">generative ai</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head scroll-in">
+          <p class="eyebrow">Skills &amp; certifications</p>
+          <h2>Cloud depth, with an eye for applied AI.</h2>
+        </div>
+        <div class="skills-layout">
+          <div class="cert-list scroll-in">
+            <article class="cert">
+              <div class="cert-mark">AZ</div>
+              <div>
+                <h3>Azure Administrator Associate</h3>
+                <p>Microsoft · identity, governance, compute, and networking</p>
+              </div>
+            </article>
+            <article class="cert">
+              <div class="cert-mark">DP</div>
+              <div>
+                <h3>Azure Data Fundamentals</h3>
+                <p>Microsoft · core data concepts and Azure data services</p>
+              </div>
+            </article>
+            <article class="cert">
+              <div class="cert-mark">AZ</div>
+              <div>
+                <h3>Azure Fundamentals</h3>
+                <p>Microsoft · cloud concepts, core services, and security basics</p>
+              </div>
+            </article>
+          </div>
+          <aside class="skill-panel scroll-in">
+            <h3>Focus areas</h3>
+            <div class="chips">
+              <span class="chip">Cloud</span>
+              <span class="chip">Applications</span>
+              <span class="chip">Artificial intelligence</span>
+              <span class="chip">Generative AI</span>
+              <span class="chip">AI automation</span>
+              <span class="chip">Data</span>
+              <span class="chip">Systems integration</span>
+              <span class="chip">Azure</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head scroll-in">
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s build something useful.</h2>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card scroll-in" href="https://www.linkedin.com/in/flora-phiri/" target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+            <strong>Connect with Flora <em>→</em></strong>
+          </a>
+          <a class="contact-card scroll-in" href="https://github.com/FloraP277" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <strong>See the code <em>→</em></strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer class="site-footer">
+      <p class="footer-name">
+        <span class="brand">Flora <span>Phiri</span></span>
+        <span class="footer-copy">© <span id="year">2026</span> Flora Phiri · Washington, DC</span>
+      </p>
+      <nav class="footer-links" aria-label="Social links">
+        <a href="https://github.com/FloraP277" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/flora-phiri/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <a class="to-top" id="to-top" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <script>
+    // Scroll-in reveal. Kept in its own script so a failure elsewhere can't block it.
+    (function () {
+      const root = document.documentElement;
+      const items = document.querySelectorAll(".scroll-in");
+      const showAll = () => {
+        items.forEach((el) => el.classList.add("in"));
+        root.classList.remove("js");
+      };
+      try {
+        const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!motionOk || !("IntersectionObserver" in window)) {
+          showAll();
+        } else {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              // Reveal when any part is on screen, or once it has been scrolled
+              // past (e.g. after jumping to #contact from the nav).
+              if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                entry.target.classList.add("in");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0 });
+          items.forEach((el) => observer.observe(el));
+        }
+      } catch (err) {
+        showAll();
+      }
+      window.__revealReady = true;
+    })();
+  </script>
+
+  <script>
+    // Typing tagline. If this fails, the static "AI Engineer" text stays.
+    (function () {
+      const el = document.getElementById("typed");
+      if (!el) return;
+      const roles = ["AI Engineer", "Data Engineer", "Cloud & Automation"];
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.textContent = roles.join(" · ");
+        return;
+      }
+      let role = 0;
+      let len = roles[0].length;
+      let deleting = true;
+      setTimeout(function tick() {
+        const word = roles[role];
+        len += deleting ? -1 : 1;
+        el.textContent = word.slice(0, len);
+        let delay = deleting ? 45 : 85;
+        if (!deleting && len === word.length) {
+          deleting = true;
+          delay = 1800;           // pause on the full word
+        } else if (deleting && len === 0) {
+          deleting = false;
+          role = (role + 1) % roles.length;
+          len = 0;
+          delay = 350;            // short beat before typing the next word
+        }
+        setTimeout(tick, delay);
+      }, 2200);
+    })();
+  </script>
+
+  <script>
+    const nav = document.querySelector(".nav");
+    const menuBtn = document.getElementById("menu-btn");
+    const navLinks = document.getElementById("nav-links");
+    const links = [...navLinks.querySelectorAll("a")];
+
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const setMenu = (open) => {
+      navLinks.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+
+    menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+    links.forEach((link) => link.addEventListener("click", () => setMenu(false)));
+    // Close on Escape, on a tap outside the bar, or when widening to desktop.
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (navLinks.classList.contains("open") && !nav.contains(e.target)) setMenu(false);
+    });
+    window.matchMedia("(min-width: 861px)").addEventListener("change", (e) => {
+      if (e.matches) setMenu(false);
+    });
+
+    // Highlight the link for the section currently under the nav bar.
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const toTop = document.getElementById("to-top");
+    if (toTop) {
+      toTop.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0 });        // smooth via CSS scroll-behavior
+        history.replaceState(null, "", location.pathname + location.search);
+        document.querySelector(".brand").focus({ preventScroll: true });
+      });
+    }
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      nav.classList.toggle("scrolled", window.scrollY > 8);
+      if (toTop) toTop.classList.toggle("show", window.scrollY > window.innerHeight * 0.6);
+      const marker = nav.offsetHeight + window.innerHeight * 0.3;
+      let current = "";
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= marker) current = section.id;
+      });
+      // At the very bottom, the last section (Contact) may be too short to
+      // reach the marker, so select it explicitly.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom && sections.length) current = sections[sections.length - 1].id;
+      links.forEach((link) => {
+        const on = link.getAttribute("href") === "#" + current;
+        link.classList.toggle("active", on);
+        if (on) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+  </script>
+</body>
+</html>
